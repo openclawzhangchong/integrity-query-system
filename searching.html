@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#175e99">
+  <title>正在检索 · 廉政信息查询系统</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app-shell">
+
+    <header class="app-header">
+      <div class="header-inner">
+        <div class="brand-mark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>廉政信息查询系统</h1>
+          <p>INTEGRITY INFO QUERY</p>
+        </div>
+      </div>
+      <span class="demo-chip"><span class="dot"></span>多源检索进行中</span>
+    </header>
+
+    <div class="notice">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="10"/><path d="M12 16v-4m0-4h.01"/>
+      </svg>
+      <span><strong>检索说明：</strong>系统正在并行接入线索渠道与公开数据源，并执行 AI 智能分析。</span>
+    </div>
+
+    <section class="card">
+      <div class="target-line"><span>查询对象</span><b id="targetName">—</b></div>
+      <div class="target-line"><span>报告编号</span><span id="reportNo" style="font-size:12px;color:var(--muted)">—</span></div>
+
+      <div class="progress-block">
+        <div class="progress-ring">
+          <svg viewBox="0 0 116 116">
+            <circle class="ring-bg" cx="58" cy="58" r="52"></circle>
+            <circle class="ring-fg" id="ringFg" cx="58" cy="58" r="52"></circle>
+          </svg>
+          <div class="ring-center">
+            <span class="pct" id="pctText">0%</span>
+            <span class="unit">检索进度</span>
+          </div>
+        </div>
+        <div class="progress-status" id="progressStatus">正在初始化检索引擎…</div>
+        <div class="progress-sub" id="progressSub">准备接入 16 个数据源与研判引擎</div>
+      </div>
+
+      <div class="radar">
+        <div class="grid-line g1"></div>
+        <div class="grid-line g2"></div>
+        <div class="sweep"></div>
+        <div class="pulse-dot"></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 class="card-title">
+        <span class="bar"></span>实时检索日志
+        <button id="skipBtn" class="card-sub" style="border:none;background:none;cursor:pointer;color:var(--blue-600);font-size:12px;">跳过 ›</button>
+      </h2>
+      <div class="log-panel">
+        <div class="log-title">SYSTEM LOG / 多源检索</div>
+        <div class="log-lines" id="logLines"></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 class="card-title"><span class="bar"></span>数据源连接状态<span class="card-sub" id="doneCount">0 / 16</span></h2>
+      <div class="src-list" id="srcList"></div>
+    </section>
+
+    <div class="result-footer">
+      <div class="foot-note">检索完成后将生成综合研判报告 · 全链路自动处理</div>
+    </div>
+
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/searching.js"></script>
+</body>
+</html>

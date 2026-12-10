@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#175e99">
+  <title>综合研判报告 · 廉政信息查询系统</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app-shell">
+
+    <header class="app-header">
+      <div class="header-inner">
+        <div class="brand-mark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>廉政信息查询系统</h1>
+          <p>INTEGRITY INFO QUERY</p>
+        </div>
+      </div>
+      <span class="demo-chip"><span class="dot"></span>综合研判报告</span>
+    </header>
+
+    <div class="notice">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="10"/><path d="M12 16v-4m0-4h.01"/>
+      </svg>
+      <span><strong>研判提示：</strong>以下信息由多源数据自动聚合生成，仅供内部研判参考。</span>
+    </div>
+
+    <section class="card summary-card">
+      <div class="summary-top">
+        <div class="summary-avatar" id="avatar">查</div>
+        <div>
+          <div class="summary-name" id="summaryName">—</div>
+          <div class="summary-no" id="summaryNo">报告编号 —</div>
+          <div class="summary-no" id="genTime">生成时间 —</div>
+        </div>
+      </div>
+      <div class="summary-grid">
+        <div class="cell"><div class="v"><span class="count-num" id="numModules">0</span></div><div class="l">命中模块</div></div>
+        <div class="cell"><div class="v"><span class="count-num" id="numRecords">0</span></div><div class="l">信息条目</div></div>
+        <div class="cell"><div class="v"><span class="count-num" id="numSources">0</span></div><div class="l">数据源</div></div>
+      </div>
+      <div class="assessment" id="assessment">
+        <span>综合研判提示</span>
+        <span class="badge" id="assessmentText">—</span>
+        <span style="margin-left:auto;font-size:11px;opacity:.8;">供参考</span>
+      </div>
+    </section>
+
+    <div id="aiWrap"></div>
+    <div id="modulesWrap"></div>
+
+    <div class="result-footer">
+      <div class="foot-note">报告由多源线索聚合引擎自动生成 · 数据仅供内部参考</div>
+      <button class="btn btn-primary" id="againBtn">重新检索（重播检索过程）</button>
+      <button class="btn btn-ghost" id="homeBtn">返回首页</button>
+    </div>
+
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/result.js"></script>
+</body>
+</html>
