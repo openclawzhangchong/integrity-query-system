@@ -60,4 +60,7 @@
   var params = new URLSearchParams(window.location.search);
   var prefill = params.get('name');
   if (prefill) nameInput.value = prefill;
+
+  var wlLink = document.getElementById('watchlistLink');
+  if (wlLink) wlLink.href = DemoData.withShare('watchlist.html');
 })();

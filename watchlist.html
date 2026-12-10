@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#175e99">
+  <title>人员名单管理 · 廉政信息查询系统</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app-shell">
+
+    <header class="app-header">
+      <div class="header-inner">
+        <div class="brand-mark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>廉政信息查询系统</h1>
+          <p>INTEGRITY INFO QUERY</p>
+        </div>
+      </div>
+      <span class="demo-chip"><span class="dot"></span>人员名单管理</span>
+    </header>
+
+    <div class="notice">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="10"/><path d="M12 16v-4m0-4h.01"/>
+      </svg>
+      <span><strong>保存说明：</strong>名单保存在当前浏览器本地存储中，刷新或关闭页面后仍然存在；可导出 JSON 备份，换设备时再导入。</span>
+    </div>
+
+    <section class="card search-card">
+      <h2 class="card-title"><span class="bar"></span>添加人员<span class="card-sub">本地保存</span></h2>
+      <label class="field-label" for="nameInput">姓名</label>
+      <div class="input-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+        </svg>
+        <input id="nameInput" class="text-input" type="text" maxlength="20" placeholder="请输入要添加的姓名" autocomplete="off">
+      </div>
+      <button id="addBtn" class="btn btn-primary">添加到名单</button>
+      <div class="tip-line">名单中的人员在检索时将触发特定系统提示</div>
+    </section>
+
+    <section class="card">
+      <h2 class="card-title"><span class="bar"></span>当前名单<span class="card-sub" id="countText">0 人</span></h2>
+      <div id="listWrap"></div>
+    </section>
+
+    <section class="card">
+      <h2 class="card-title"><span class="bar"></span>数据管理<span class="card-sub">JSON 备份</span></h2>
+      <div class="data-actions">
+        <button id="exportBtn" class="btn btn-ghost">导出 JSON</button>
+        <button id="importBtn" class="btn btn-ghost">导入 JSON</button>
+        <input type="file" id="fileInput" accept=".json,application/json" hidden>
+        <button id="clearBtn" class="btn btn-ghost danger">清空名单</button>
+      </div>
+      <div class="tip-line" id="storageInfo">存储位置：当前浏览器本地存储</div>
+    </section>
+
+    <div class="result-footer">
+      <button class="btn btn-primary" id="homeBtn">返回查询首页</button>
+      <div class="foot-note" style="margin-top:12px;">名单仅在本机浏览器保存，不会上传服务器</div>
+    </div>
+
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/watchlist.js"></script>
+</body>
+</html>

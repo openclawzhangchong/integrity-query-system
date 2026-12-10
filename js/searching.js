@@ -16,6 +16,17 @@
   var report = DemoData.generateReport(name);
   var resultUrl = DemoData.withShare('result.html?name=' + encodeURIComponent(name));
 
+  /* 读取本地名单：命中则中止检索并弹出系统提示 */
+  var watchlist = [];
+  try {
+    watchlist = JSON.parse(localStorage.getItem('integrity_watchlist') || '[]');
+    if (!Array.isArray(watchlist)) watchlist = [];
+  } catch (e) {
+    watchlist = [];
+  }
+  var blocked = watchlist.indexOf(name) >= 0;
+  var triggered = false;
+
   document.getElementById('targetName').textContent = name;
   document.getElementById('reportNo').textContent = report.reportNo;
 
@@ -74,7 +85,12 @@
   });
 
   function sleep(ms) {
-    return new Promise(function (resolve) { setTimeout(resolve, ms); });
+    return new Promise(function (resolve, reject) {
+      setTimeout(function () {
+        if (triggered) reject(new Error('blocked'));
+        else resolve();
+      }, ms);
+    });
   }
 
   function clock() {
@@ -99,6 +115,12 @@
     var value = Math.max(0, Math.min(100, pct));
     ringFg.style.strokeDashoffset = String(CIRCUMFERENCE * (1 - value / 100));
     pctText.textContent = Math.round(value) + '%';
+    if (blocked && !triggered && value >= 40) {
+      triggered = true;
+      document.getElementById('blockModal').style.display = 'flex';
+      progressStatus.textContent = '检索已中止';
+      progressSub.textContent = '请查询其他人员';
+    }
   }
 
   function statusOf(index, text) {
@@ -185,5 +207,9 @@
     window.location.href = resultUrl;
   });
 
-  run();
+  document.getElementById('modalOkBtn').addEventListener('click', function () {
+    window.location.href = DemoData.withShare('index.html');
+  });
+
+  run().catch(function () {});
 })();
