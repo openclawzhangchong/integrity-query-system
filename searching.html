@@ -80,15 +80,37 @@
     </div>
 
     <div class="modal-mask" id="blockModal" style="display:none">
-      <div class="modal-box">
-        <div class="modal-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 9v4m0 4h.01M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
-          </svg>
+      <div class="modal-box modal-formal">
+        <div class="formal-head">
+          <span class="formal-seal">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>
+            </svg>
+          </span>
+          <span class="formal-head-txt">重 要 提 示</span>
+          <span class="formal-seal">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>
+            </svg>
+          </span>
         </div>
-        <div class="modal-title">系统提示</div>
-        <div class="modal-text">该同志已经被立案，请查询其他人员</div>
-        <button class="btn btn-primary" id="modalOkBtn">知道了</button>
+        <div class="formal-body">
+          <div class="formal-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 9v4m0 4h.01M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+            </svg>
+          </div>
+          <div class="formal-title">立案核查结果</div>
+          <div class="formal-divider"></div>
+          <div class="formal-text">该同志已经被立案<br>请查询其他人员</div>
+          <div class="formal-meta">
+            <span>核查状态：已确认</span>
+            <span>处理意见：终止本次查询</span>
+          </div>
+        </div>
+        <div class="formal-foot">
+          <button class="btn formal-btn" id="modalOkBtn">知道了</button>
+        </div>
       </div>
     </div>
 
