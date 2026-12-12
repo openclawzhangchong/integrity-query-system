@@ -31,6 +31,23 @@
     grid.appendChild(cell);
   });
 
+  function readWatchlist() {
+    try {
+      var list = JSON.parse(localStorage.getItem('integrity_watchlist') || '[]');
+      return Array.isArray(list) ? list : [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  var pendingName = null;
+
+  function goSearch(name) {
+    startBtn.disabled = true;
+    startBtn.textContent = '正在启动检索…';
+    window.location.href = DemoData.withShare('searching.html?name=' + encodeURIComponent(name));
+  }
+
   function startQuery() {
     var name = (nameInput.value || '').trim();
     if (!name) {
@@ -44,10 +61,31 @@
       }, 1600);
       return;
     }
-    startBtn.disabled = true;
-    startBtn.textContent = '正在启动检索…';
-    window.location.href = DemoData.withShare('searching.html?name=' + encodeURIComponent(name));
+
+    if (readWatchlist().indexOf(name) >= 0) {
+      pendingName = name;
+      document.getElementById('confirmText').textContent = name + '疑似已被立案，确定进一步查询？';
+      document.getElementById('confirmModal').style.display = 'flex';
+      return;
+    }
+    goSearch(name);
   }
+
+  var confirmModal = document.getElementById('confirmModal');
+  document.getElementById('confirmCancelBtn').addEventListener('click', function () {
+    confirmModal.style.display = 'none';
+    pendingName = null;
+  });
+  document.getElementById('confirmOkBtn').addEventListener('click', function () {
+    confirmModal.style.display = 'none';
+    if (pendingName) goSearch(pendingName);
+  });
+  confirmModal.addEventListener('click', function (e) {
+    if (e.target === confirmModal) {
+      confirmModal.style.display = 'none';
+      pendingName = null;
+    }
+  });
 
   startBtn.addEventListener('click', startQuery);
   nameInput.addEventListener('keydown', function (e) {
